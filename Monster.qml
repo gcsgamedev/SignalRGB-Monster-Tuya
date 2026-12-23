@@ -3,12 +3,13 @@ import QtQuick.Controls 2.15
 Item {
     anchors.fill: parent
     Column {
-        spacing: 12
         anchors.centerIn: parent
-        Label { text: "Monster Tuya - Registration Only"; font.pixelSize: 20 }
-        Label { text: "No RGB commands will be sent." }
-        Label { text: "Expected devices: Light Bar Right and Light Bar Left" }
-        Label { text: "Registered controllers: " + service.controllers.length }
+        spacing: 10
+        Label { text: 'Monster Tuya - Phase 3'; font.pixelSize: 20 }
+        Label { text: 'RGB disabled by default for each device.' }
+        Label { text: 'Enable test in the individual device settings.' }
+        Label { text: 'Bridge: 127.0.0.1:8765' }
+        Label { text: 'Registered controllers: ' + service.controllers.length }
         Repeater {
             model: service.controllers
             delegate: Label { text: model.modelData.obj.name }
