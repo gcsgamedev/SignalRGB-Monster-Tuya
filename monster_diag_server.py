@@ -43,7 +43,7 @@ class Handler(BaseHTTPRequestHandler):
             data = json.loads(self.rfile.read(n))
             phase = str(data.get('phase', 'unknown'))[:32]
             light = str(data.get('light', 'unknown'))[:48]
-            if phase not in ('discovery', 'initialize', 'render', 'shutdown'):
+            if phase not in ('discovery', 'initialize', 'render', 'shutdown', 'rgb_error'):
                 return self.respond(400, {'error': 'unknown phase'})
             stamp = datetime.now().astimezone().isoformat(timespec='seconds')
             key = f'{light}: {phase}'
