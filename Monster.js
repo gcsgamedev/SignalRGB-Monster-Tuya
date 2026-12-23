@@ -1,10 +1,12 @@
-// Monster Tuya Phase 3.7: opt-in canvas synchronization, RGB OFF by default.
+// Monster Tuya Phase 4.0: independent canvas-position trial, RGB OFF by default.
 export function Name(){return 'Monster Tuya';}
 export function Publisher(){return 'Community';}
-export function Version(){return '0.3.9';}
+export function Version(){return '0.4.0';}
 export function Type(){return 'network';}
 export function SubdeviceController(){return true;}
-export function Size(){return [1,1];}
+export function Size(){return [5,5];}
+export function LedNames(){return ["Bar Center"]; }
+export function LedPositions(){return [[2,2]];}
 export function DefaultPosition(){return [0,0];}
 export function DefaultScale(){return 1.0;}
 export function ControllableParameters(){return [
@@ -30,7 +32,8 @@ function enabled(v){return v===true||v===1||v==='1'||v==='true';}
 function validRgb(v){return Array.isArray(v)&&v.length===3&&v.every(n=>Number.isInteger(n)&&n>=0&&n<=255);}
 export function Initialize(){
  device.setName(controller.name);
- device.addChannel('Bar',1);
+ // Remove previous placeholder channel, if present, so canvas mapping is direct.
+ try { device.removeChannel('Bar'); } catch(e) {}
  lastRenderProbe=0;lastRgbAttempt=0;lastRgb=null;lastEnabled=false;
  probe('initialize',controller.name);
 }
@@ -45,7 +48,7 @@ export function Render(){
  const mode=typeof colorMode==='undefined'?'Forced':colorMode;
  let rgb=controller.light===1?[255,0,0]:[0,0,255];
  if(mode==='Canvas'){
-  try{rgb=device.color(0,0);}catch(e){return;}
+  try{rgb=device.color(2,2);}catch(e){return;}
   if(!validRgb(rgb))return;
  }
  if(lastRgb&&rgb.every((v,i)=>v===lastRgb[i]))return;
