@@ -1,7 +1,7 @@
 // Monster Tuya Phase 3.7: opt-in canvas synchronization, RGB OFF by default.
 export function Name(){return 'Monster Tuya';}
 export function Publisher(){return 'Community';}
-export function Version(){return '0.3.7';}
+export function Version(){return '0.3.8';}
 export function Type(){return 'network';}
 export function SubdeviceController(){return true;}
 export function Size(){return [1,1];}
@@ -39,7 +39,7 @@ export function Render(){
  if(now-lastRenderProbe>=5000){lastRenderProbe=now;probe('render',controller.name);}
  const on=enabled(typeof enableRgbTest==='undefined'?false:enableRgbTest);
  if(!on){lastEnabled=false;lastRgb=null;return;}
- if(lastEnabled && now-lastRgbAttempt<1000)return;
+ if(lastEnabled && now-lastRgbAttempt<200)return;
  lastEnabled=true;
  lastRgbAttempt=now;
  const mode=typeof colorMode==='undefined'?'Forced':colorMode;
