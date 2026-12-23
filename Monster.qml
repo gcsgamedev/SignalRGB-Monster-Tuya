@@ -5,11 +5,10 @@ Item {
  Column {
   anchors.centerIn: parent
   spacing: 10
-  Label { text: 'Monster Tuya - Phase 3.3'; font.pixelSize: 20 }
-  Label { text: 'Device lifecycle diagnostic only' }
-  Label { text: 'No HTTP requests or RGB commands' }
+  Label { text: 'Monster Tuya - Phase 3.4'; font.pixelSize: 20 }
+  Label { text: 'Diagnostic receiver: 127.0.0.1:8766' }
+  Label { text: 'No RGB commands will be sent.' }
   Label { text: 'Registered controllers: ' + service.controllers.length }
   Repeater { model: service.controllers; delegate: Label { text: model.modelData.obj.name } }
-  Label { text: 'Search SignalRGB logs for [Monster 3.3]' }
  }
 }
